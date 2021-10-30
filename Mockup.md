@@ -2,7 +2,7 @@
 
 ([Полный размер](mockup/mockup1.png))
 
-![Макет 1](mockup/mockup1.png)
+![Макет 1](mockup/mockup1-small.png)
 
 ([Полный размер](mockup/mockup2.png))
 
