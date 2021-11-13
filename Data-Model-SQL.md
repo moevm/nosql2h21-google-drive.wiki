@@ -89,51 +89,57 @@ ID является целым числом. У корневого катало�
 ## <a id="volume">Оценка объёма информации</a>
 
 - Таблица "Session"
-  - `id` - тип VARCHAR. V = 1 * N, где N~12 средняя длина строки. **V = 12**
-  - `user_email` - тип VARCHAR. V = N * 1b, где N~25 средняя длина email адреса **V = 25b**
+  - `id` - тип VARCHAR. V = 1 * N, где N ~ 12 средняя длина строки. **V = 12**
+  - `user_email` - тип VARCHAR. V = N * 1b, где N ~ 25 средняя длина email адреса **V = 25b**
   - `expires` - тип BIGINT. **V = 8b**
 - Таблица "User"
-  - `email` - тип VARCHAR. V = N * 1b, где N~25 средняя длина email адреса **V = 25b**
-  - `authorization_code` - тип VARCHAR. V = N * 1b, где N~73 длина строки. **V = 73b**
-  - `oauth_access_token` - тип VARCHAR. V = N * 1b, где N~163 длина строки. **V = 1633b**
-  - `oauth_refresh_token` - тип VARCHAR. V = N * 1b, где N~103 длина строки. **V = 103b**
-  - `name` - тип VARCHAR. V = N * 1b, где N~30 средняя длина имени пользователя. **V = 30b**
+  - `email` - тип VARCHAR. V = N * 1b, где N ~ 25 средняя длина email адреса **V = 25b**
+  - `authorization_code` - тип VARCHAR. V = N * 1b, где N ~ 73 длина строки. **V = 73b**
+  - `oauth_access_token` - тип VARCHAR. V = N * 1b, где N ~ 163 длина строки. **V = 163b**
+  - `oauth_refresh_token` - тип VARCHAR. V = N * 1b, где N ~ 103 длина строки. **V = 103b**
+  - `name` - тип VARCHAR. V = N * 1b, где N ~ 30 средняя длина имени пользователя. **V = 30b**
   - `imported` - тип BOOL. **V = 1b**
   - `root_dir` - тип INT. **V = 4b**
 - Таблица "File"
   - `id` - тип INT. **V = 4b**
-  - `google_id` - тип VARCHAR. V = N * 1b, где N~40 средняя длина google id файла. **V = 40b**
-  - `name` - тип VARCHAR. V = N * 1b, где N~30 средняя длина файла. **V = 30b**
+  - `google_id` - тип VARCHAR. V = N * 1b, где N ~ 40 средняя длина google id файла. **V = 40b**
+  - `name` - тип VARCHAR. V = N * 1b, где N ~ 30 средняя длина файла. **V = 30b**
   - `type` - тип INT. **V = 4b**
-  - `mime` - тип VARCHAR. V = N * 1b, где N~36 средняя длина MIME-тип файла. **V = 36b**
-  - `owner_email` - тип VARCHAR. V = N * 1b, где N~25 средняя длина email адреса **V = 25b**
-  - `owner_name` - тип VARCHAR. V = N * 1b, где N~30 средняя длина имени пользователя. **V = 30b**
+  - `mime` - тип VARCHAR. V = N * 1b, где N ~ 36 средняя длина MIME-тип файла. **V = 36b**
+  - `owner_email` - тип VARCHAR. V = N * 1b, где N ~ 25 средняя длина email адреса **V = 25b**
+  - `owner_name` - тип VARCHAR. V = N * 1b, где N ~ 30 средняя длина имени пользователя. **V = 30b**
   - `size` - тип BIGINT. **V = 8b**
   - `shared_via_link` - тип INT. **V = 4b**
   - `mtime` - тип DATE. **V = 3b**
   - `parent` - тип INT. **V = 4b**
 - Таблица "FileShare"
-  - `user_email` - тип VARCHAR. V = N * 1b, где N~25 средняя длина email адреса **V = 25b**
-  - `user_name` - тип VARCHAR. V = N * 1b, где N~30 средняя длина имени пользователя. **V = 30b**
+  - `user_email` - тип VARCHAR. V = N * 1b, где N ~ 25 средняя длина email адреса **V = 25b**
+  - `user_name` - тип VARCHAR. V = N * 1b, где N ~ 30 средняя длина имени пользователя. **V = 30b**
   - `file_id` - тип INT. **V = 4b**
   - `access` - тип INT. **V = 4b**
 - Таблица "FileHierarchyOrder"
   - `parent_id` - тип INT. **V = 4b**
   - `descendant_id` - тип INT. **V = 4b**
 
-Средний объем одной записи в таблице "Session" **V = 45b**
+Средний объем одной записи в таблице "Session" **Vs = 45b**
 
-Средний объем одной записи в таблице "User" **V = 399b**
+Средний объем одной записи в таблице "User" **Vu = 399b**
 
-Средний объем одной записи в таблице "File" **V = 188b**
+Средний объем одной записи в таблице "File" **Vf = 188b**
 
-Средний объем одной записи в таблице "FileShare" **V = 63b**
+Средний объем одной записи в таблице "FileShare" **Vfs = 63b**
 
-Средний объем одной записи в таблице "FileHierarchyOrder" **V = 8b**
+Средний объем одной записи в таблице "FileHierarchyOrder" **Vfho = 8b**
 
 "Чистый" объем данных - **Vclean = 661b**
 
 Избыточность модели - **V/Vclean = 1.06**
+
+Объем данных для хранения Nn пользователей с 130 файлами у каждого:
+- V = N * (Vs + Vu + Vf + Vfs * 10 * 130 + Vfho * 6 * 130)
+
+Объем данных для хранения 15 пользователей:
+- V = 15 * (45b + 399b + 188b + 63b * 10 * 130 + 8b * 6 * 130) = 1331580b ~ 1,33MB
 
 ## <a id="queries">Запросы</a>
 
