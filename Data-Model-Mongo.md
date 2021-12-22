@@ -404,6 +404,7 @@ db.files.find({
 
 ```
 db.files.aggregate([
+    {$match: {(выбор файлов)}},
     {$bucket: {
         groupBy: "$size",
         boundaries: [
@@ -432,6 +433,7 @@ db.files.aggregate([
 
 ```
 db.files.aggregate([
+    {$match: {(выбор файлов)}},
     {$set: {
         users: {
             $function: {
